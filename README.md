@@ -1,1 +1,9 @@
-# web-mini-project
+# COLLEGE EVENT AND MANAGEMENT
+## S.BINDU PRIYA
+## CSM 7
+## 26001353
+## TECHNOLOGIES USED
+### HTML 
+### CSS
+### GITHUB
+### VS CODE
