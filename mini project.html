@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. RVR NRIIT Deemed to be University | Event & Management Portal</title>
+    <!-- Google Fonts: Inter & Playfair Display for prestigious academic aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & DESIGN TOKENS
+           ========================================================================== */
+        :root {
+            --navy-900: #0a192f;
+            --navy-800: #112240;
+            --navy-700: #1d3557;
+            --gold-500: #d97706;
+            --gold-400: #f59e0b;
+            --gold-100: #fef3c7;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-600: #475569;
+            --slate-800: #1e293b;
+            --white: #ffffff;
+            --emerald-600: #059669;
+            --shadow-sm: 0 1px 3px rgba(10, 25, 47, 0.08);
+            --shadow-md: 0 4px 12px rgba(10, 25, 47, 0.12);
+            --shadow-lg: 0 12px 28px rgba(10, 25, 47, 0.18);
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ==========================================================================
+           RESET & BASE TYPOGRAPHY
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--navy-900);
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        /* Section Header Utility */
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background-color: var(--gold-100);
+            color: var(--gold-500);
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--slate-600);
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================================
+           1. TOP ANNOUNCEMENT BAR & HEADER NAVIGATION
+           ========================================================================== */
+        .top-bar {
+            background-color: var(--navy-900);
+            color: var(--slate-200);
+            font-size: 0.82rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .top-bar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .top-bar span strong {
+            color: var(--gold-400);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            border-bottom: 3px solid var(--gold-400);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 0;
+            position: relative;
+        }
+
+        /* University Brand & Emblem */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .emblem {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+            border: 2px solid var(--gold-400);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-400);
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand-text h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            letter-spacing: -0.2px;
+        }
+
+        .brand-text span {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gold-500);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* Pure CSS Mobile Navigation Toggle */
+        #nav-toggle {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: var(--navy-900);
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--navy-800);
+            position: relative;
+            padding: 0.35rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background-color: var(--gold-500);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-500);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background-color: var(--navy-900);
+            color: var(--white) !important;
+            padding: 0.65rem 1.35rem !important;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--navy-900);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--gold-500);
+            border-color: var(--gold-500);
+            color: var(--white) !important;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           2. HERO SECTION
+           ========================================================================== */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.94), rgba(29, 53, 87, 0.88)),
+                        radial-gradient(circle at top right, rgba(245, 158, 11, 0.25), transparent 60%);
+            color: var(--white);
+            padding: 5.5rem 0 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: var(--gold-400);
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h2 {
+            color: var(--white);
+            font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h2 span {
+            color: var(--gold-400);
+        }
+
+        .hero p {
+            color: var(--slate-200);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.85rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--gold-400);
+            color: var(--navy-900);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-500);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold-400);
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--gold-400);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-item h3 {
+            color: var(--gold-400);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--slate-200);
+            margin: 0;
+        }
+
+        /* Flagship Spotlight Card in Hero */
+        .hero-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .live-tag {
+            background-color: var(--emerald-600);
+            color: var(--white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .flagship-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .flagship-item {
+            background: rgba(10, 25, 47, 0.65);
+            border-left: 4px solid var(--gold-400);
+            padding: 1rem 1.15rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .flagship-item:hover {
+            transform: translateX(5px);
+            background: rgba(10, 25, 47, 0.9);
+        }
+
+        .flagship-item h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .flagship-item p {
+            font-size: 0.82rem;
+            color: var(--slate-200);
+            margin: 0;
+        }
+
+        /* ==========================================================================
+           3. PURE CSS FILTERABLE EVENTS SECTION
+           ========================================================================== */
+        .filter-wrapper {
+            text-align: center;
+        }
+
+        /* Hide Radio Inputs */
+        .filter-radio {
+            display: none;
+        }
+
+        .filter-tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            background-color: var(--white);
+            padding: 0.55rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--slate-200);
+            margin-bottom: 3rem;
+        }
+
+        .filter-label {
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--slate-600);
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .filter-label:hover {
+            color: var(--navy-900);
+            background-color: var(--slate-100);
+        }
+
+        /* Active Tab Styling via :checked */
+        #cat-all:checked ~ .filter-tabs label[for="cat-all"],
+        #cat-tech:checked ~ .filter-tabs label[for="cat-tech"],
+        #cat-cultural:checked ~ .filter-tabs label[for="cat-cultural"],
+        #cat-sports:checked ~ .filter-tabs label[for="cat-sports"],
+        #cat-workshop:checked ~ .filter-tabs label[for="cat-workshop"] {
+            background-color: var(--navy-900);
+            color: var(--gold-400);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Pure CSS Filtering Logic */
+        #cat-tech:checked ~ .events-grid .event-card:not(.tech),
+        #cat-cultural:checked ~ .events-grid .event-card:not(.cultural),
+        #cat-sports:checked ~ .events-grid .event-card:not(.sports),
+        #cat-workshop:checked ~ .events-grid .event-card:not(.workshop) {
+            display: none;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .event-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--slate-200);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold-400);
+        }
+
+        .event-banner {
+            height: 155px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            color: var(--white);
+        }
+
+        .banner-tech { background: linear-gradient(135deg, #0f294a, #1e40af); }
+        .banner-cultural { background: linear-gradient(135deg, #4c1d95, #be185d); }
+        .banner-sports { background: linear-gradient(135deg, #064e3b, #047857); }
+        .banner-workshop { background: linear-gradient(135deg, #78350f, #b45309); }
+
+        .event-category-pill {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .event-date-badge {
+            align-self: flex-end;
+            background-color: var(--white);
+            color: var(--navy-900);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .event-body {
+            padding: 1.65rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-body h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .event-body p {
+            color: var(--slate-600);
+            font-size: 0.92rem;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .event-meta {
+            background-color: var(--slate-50);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.35rem;
+            font-size: 0.84rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            border: 1px solid var(--slate-200);
+        }
+
+        .event-meta div strong {
+            color: var(--navy-900);
+        }
+
+        .btn-card {
+            width: 100%;
+            background-color: var(--navy-900);
+            color: var(--white);
+            padding: 0.78rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .btn-card:hover {
+            background-color: var(--gold-500);
+            color: var(--white);
+        }
+
+        /* ==========================================================================
+           4. EVENT SCHEDULE / TIMELINE SECTION
+           ========================================================================== */
+        .schedule-section {
+            background-color: var(--white);
+            border-top: 1px solid var(--slate-200);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .schedule-table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--slate-200);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 720px;
+        }
+
+        .schedule-table thead {
+            background-color: var(--navy-900);
+            color: var(--white);
+        }
+
+        .schedule-table th {
+            padding: 1.15rem 1.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .schedule-table td {
+            padding: 1.15rem 1.4rem;
+            border-bottom: 1px solid var(--slate-200);
+            font-size: 0.93rem;
+            color: var(--slate-800);
+        }
+
+        .schedule-table tbody tr:nth-child(even) {
+            background-color: var(--slate-50);
+        }
+
+        .schedule-table tbody tr:hover {
+            background-color: var(--gold-100);
+        }
+
+        .time-pill {
+            display: inline-block;
+            background-color: var(--navy-800);
+            color: var(--gold-400);
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        /* ==========================================================================
+           5. STUDENT CLUBS & STUDENT REGISTRATION FORM
+           ========================================================================== */
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .club-card {
+            background: var(--white);
+            padding: 1.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .club-card:hover {
+            border-color: var(--navy-800);
+            transform: translateY(-4px);
+        }
+
+        .club-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background-color: var(--navy-900);
+            color: var(--gold-400);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .club-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .club-card p {
+            font-size: 0.88rem;
+            color: var(--slate-600);
+        }
+
+        /* ==========================================================================
+           ACADEMIC DEPARTMENTS & TECHNICAL WINGS SECTION
+           ========================================================================== */
+        .departments-section {
+            background-color: var(--white);
+            border-top: 1px solid var(--slate-200);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .dept-card {
+            background-color: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-top: 4px solid var(--navy-900);
+            border-radius: var(--radius-lg);
+            padding: 1.85rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .dept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-top-color: var(--gold-500);
+            background-color: var(--white);
+        }
+
+        .dept-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .dept-code {
+            background-color: var(--navy-900);
+            color: var(--gold-400);
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 6px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .dept-wing-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold-500);
+            background-color: var(--gold-100);
+            padding: 0.25rem 0.65rem;
+            border-radius: 50px;
+        }
+
+        .dept-card h3 {
+            font-size: 1.22rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .dept-card p {
+            color: var(--slate-600);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .dept-highlights {
+            background-color: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            font-size: 0.83rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .dept-link {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: var(--transition);
+        }
+
+        .dept-link:hover {
+            color: var(--gold-500);
+            transform: translateX(4px);
+        }
+
+        /* Registration Container */
+        .registration-box {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--slate-200);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+        }
+
+        .reg-info {
+            background: linear-gradient(155deg, var(--navy-900), var(--navy-700));
+            color: var(--white);
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .reg-info h3 {
+            color: var(--white);
+            font-size: 1.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .reg-info p {
+            color: var(--slate-200);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .reg-checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .reg-checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--slate-100);
+        }
+
+        .check-mark {
+            color: var(--gold-400);
+            font-weight: 800;
+        }
+
+        .reg-form {
+            padding: 3rem 2.75rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy-900);
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.8rem 1rem;
+            border: 1.5px solid var(--slate-200);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            color: var(--slate-800);
+            background-color: var(--slate-50);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--navy-800);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+            color: var(--white);
+            padding: 1rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+            color: var(--navy-900);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Pure CSS Confirmation Modal via :target */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 47, 0.78);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal-overlay:target {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--white);
+            max-width: 460px;
+            width: 100%;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            border-top: 5px solid var(--emerald-600);
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            background: #dcfce7;
+            color: var(--emerald-600);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 auto 1.25rem;
+        }
+
+        .modal-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-card p {
+            color: var(--slate-600);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+        }
+
+        /* ==========================================================================
+           6. EVENT MANAGEMENT COMMITTEE & FOOTER
+           ========================================================================== */
+        .committee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .coordinator-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 1.85rem 1.5rem;
+            text-align: center;
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .coordinator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold-400);
+        }
+
+        .avatar-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+            color: var(--gold-400);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--gold-100);
+        }
+
+        .coordinator-card h4 {
+            font-size: 1.1rem;
+            color: var(--navy-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .coordinator-role {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--gold-500);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 0.65rem;
+        }
+
+        .coordinator-card p {
+            font-size: 0.85rem;
+            color: var(--slate-600);
+        }
+
+        /* University Footer */
+        footer {
+            background-color: var(--navy-900);
+            color: var(--slate-200);
+            padding: 4.5rem 0 2rem;
+            border-top: 4px solid var(--gold-400);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-brand h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: var(--slate-200);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-col h4 {
+            color: var(--gold-400);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.15rem;
+        }
+
+        .footer-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold-400);
+            padding-left: 4px;
+            transition: var(--transition);
+        }
+
+        .footer-bottom {
+            padding-top: 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: rgba(226, 232, 240, 0.75);
+        }
+
+        /* ==========================================================================
+           RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero-grid,
+            .registration-box {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle-label {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.5rem;
+                gap: 1rem;
+                box-shadow: var(--shadow-lg);
+                border-top: 1px solid var(--slate-200);
+                display: none;
+            }
+
+            #nav-toggle:checked ~ .nav-links {
+                display: flex;
+            }
+
+            .nav-cta {
+                width: 100%;
+                text-align: center;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Institutional Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span>NAAC 'A+' Accredited Institution &bull; Office of Student Affairs &amp; Campus Events</span>
+            <span><strong>Annual Fest 2026:</strong> Registrations Open Until Dec 18, 2026</span>
+        </div>
+    </div>
+
+    <!-- 1. Header & Navigation Bar -->
+    <header>
+        <div class="container navbar">
+            <a href="#home" class="brand">
+                <div class="emblem" aria-hidden="true">
+                    <!-- Academic Crest SVG -->
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Dr. RVR NRIIT</h1>
+                    <span>Deemed to be University</span>
+                </div>
+            </a>
+
+            <!-- Pure CSS Mobile Menu Toggle -->
+            <input type="checkbox" id="nav-toggle" aria-label="Toggle Navigation">
+            <label for="nav-toggle" class="nav-toggle-label">&#9776;</label>
+
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="#home">Home</a>
+                <a href="#departments">Departments</a>
+                <a href="#events">Events</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#clubs">Clubs</a>
+                <a href="#committee">Committee</a>
+                <a href="#contact">Contact</a>
+                <a href="#register" class="nav-cta">Register Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-eyebrow">
+                    &#9733; Official Campus Event Management Portal
+                </div>
+                <h2>Innovate, Celebrate &amp; Lead at <span>Dr. RVR NRIIT</span></h2>
+                <p>
+                    Experience the vibrant spirit of Dr. RVR NRIIT Deemed to be University. Discover flagship technical symposiums, national hackathons, cultural extravaganzas, and inter-university sports championships.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#register" class="btn btn-primary">Register for Events &rarr;</a>
+                    <a href="#events" class="btn btn-outline">Explore Calendar</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>35+</h3>
+                        <p>Annual Events</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>4,500+</h3>
+                        <p>Student Participants</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>&#8377;5L+</h3>
+                        <p>Prize Pool &amp; Grants</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flagship Upcoming Events Card -->
+            <aside class="hero-card" aria-label="Flagship Events Highlight">
+                <div class="hero-card-header">
+                    <h3 style="color: #fff; font-size: 1.25rem;">Flagship Lineup 2026</h3>
+                    <span class="live-tag">Open Now</span>
+                </div>
+                <div class="flagship-list">
+                    <div class="flagship-item">
+                        <h4>NRIIT TechVista 2026</h4>
+                        <p>Dec 20 &bull; Central Auditorium &amp; CSE Block</p>
+                    </div>
+                    <div class="flagship-item">
+                        <h4>CodeSprint 36-Hr Hackathon</h4>
+                        <p>Dec 21–22 &bull; Innovation &amp; Incubation Center</p>
+                    </div>
+                    <div class="flagship-item">
+                        <h4>Samskruthi Cultural Fest</h4>
+                        <p>Dec 23 &bull; Open Air Amphitheatre</p>
+                    </div>
+                    <div class="flagship-item">
+                        <h4>Chancellor's Trophy Sports Meet</h4>
+                        <p>Dec 26–28 &bull; University Sports Complex</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Academic Departments & Technical Wings Section -->
+    <section id="departments" class="section-padding departments-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Specialized Computing Schools</span>
+                <h2>Academic Departments &amp; Technical Wings</h2>
+                <p>Explore our specialized engineering departments leading flagship hackathons, security summits, and data science symposiums.</p>
+            </div>
+
+            <div class="dept-grid">
+                <!-- Department 1: CSE - AI & ML (CSM) -->
+                <article class="dept-card">
+                    <div>
+                        <div class="dept-header">
+                            <span class="dept-code">CSE - AI &amp; ML (CSM)</span>
+                            <span class="dept-wing-tag">Neural &amp; AI Wing</span>
+                        </div>
+                        <h3>Computer Science &amp; Engineering – AI &amp; ML (CSM)</h3>
+                        <p>Dedicated to deep learning, neural architectures, computer vision, and generative AI innovation through hands-on research labs and national AI challenges.</p>
+                        <div class="dept-highlights">
+                            <div><strong>Flagship Fest:</strong> CogniAI &amp; CodeSprint Hackathon</div>
+                            <div><strong>Focus Areas:</strong> Deep Learning, NLP, Autonomous Agents</div>
+                        </div>
+                    </div>
+                    <a href="#events" class="dept-link">Explore CSM Technical Events &rarr;</a>
+                </article>
+
+                <!-- Department 2: Cyber Security -->
+                <article class="dept-card">
+                    <div>
+                        <div class="dept-header">
+                            <span class="dept-code">CYBER SECURITY</span>
+                            <span class="dept-wing-tag">InfoSec &amp; CTF Wing</span>
+                        </div>
+                        <h3>Department of Cyber Security</h3>
+                        <p>Empowering ethical hackers and security researchers in network defense, cryptography, digital forensics, and Capture-The-Flag (CTF) arenas.</p>
+                        <div class="dept-highlights">
+                            <div><strong>Flagship Fest:</strong> CyberShield CTF &amp; Zero-Day Conclave</div>
+                            <div><strong>Focus Areas:</strong> Ethical Hacking, Blockchain, Cloud Security</div>
+                        </div>
+                    </div>
+                    <a href="#events" class="dept-link">Explore Cyber Security Events &rarr;</a>
+                </article>
+
+                <!-- Department 3: CSE - Data Science (CSD) -->
+                <article class="dept-card">
+                    <div>
+                        <div class="dept-header">
+                            <span class="dept-code">CSE - DATA SCIENCE (CSD)</span>
+                            <span class="dept-wing-tag">Big Data &amp; Analytics</span>
+                        </div>
+                        <h3>Computer Science &amp; Engineering – Data Science (CSD)</h3>
+                        <p>Transforming complex datasets into actionable intelligence via statistical modeling, big data engineering, and predictive analytics competitions.</p>
+                        <div class="dept-highlights">
+                            <div><strong>Flagship Fest:</strong> DataVerse Datathon &amp; Analytics Summit</div>
+                            <div><strong>Focus Areas:</strong> Big Data, Predictive AI, Business Intelligence</div>
+                        </div>
+                    </div>
+                    <a href="#events" class="dept-link">Explore CSD Datathons &rarr;</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Categorized / Filterable Events Section -->
+    <section id="events" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Campus Happenings</span>
+                <h2>Upcoming University Events</h2>
+                <p>Filter events by category and reserve your participation slot across technical, cultural, sports, and workshop tracks.</p>
+            </div>
+
+            <!-- Pure CSS Category Filter Controls -->
+            <div class="filter-wrapper">
+                <input type="radio" name="event-filter" id="cat-all" class="filter-radio" checked>
+                <input type="radio" name="event-filter" id="cat-tech" class="filter-radio">
+                <input type="radio" name="event-filter" id="cat-cultural" class="filter-radio">
+                <input type="radio" name="event-filter" id="cat-sports" class="filter-radio">
+                <input type="radio" name="event-filter" id="cat-workshop" class="filter-radio">
+
+                <div class="filter-tabs" role="tablist" aria-label="Event Categories">
+                    <label for="cat-all" class="filter-label">All Events</label>
+                    <label for="cat-tech" class="filter-label">Technical</label>
+                    <label for="cat-cultural" class="filter-label">Cultural</label>
+                    <label for="cat-sports" class="filter-label">Sports</label>
+                    <label for="cat-workshop" class="filter-label">Workshops</label>
+                </div>
+
+                <div class="events-grid">
+                    <!-- Event Card 1: Technical -->
+                    <article class="event-card tech">
+                        <div class="event-banner banner-tech">
+                            <span class="event-category-pill">Technical</span>
+                            <span class="event-date-badge">Dec 20, 2026</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>NRIIT TechVista Symposium</h3>
+                            <p>National-level paper presentations, circuit debugging, coding duels, and robotics showcase hosted by the Engineering Departments.</p>
+                            <div class="event-meta">
+                                <div><strong>Venue:</strong> Sir C.V. Raman Auditorium</div>
+                                <div><strong>Coordinator:</strong> Dr. K. Srinivas Rao (CSE)</div>
+                            </div>
+                            <a href="#register" class="btn-card">Register Now</a>
+                        </div>
+                    </article>
+
+                    <!-- Event Card 2: Technical -->
+                    <article class="event-card tech">
+                        <div class="event-banner banner-tech">
+                            <span class="event-category-pill">CSM &bull; CSD &bull; Cyber Security</span>
+                            <span class="event-date-badge">Dec 21–22, 2026</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>CodeSprint 36-Hour Hackathon &amp; CTF</h3>
+                            <p>Build real-world AI/ML models, data pipelines, and cyber defense solutions in teams of up to 4 members with industry mentorship.</p>
+                            <div class="event-meta">
+                                <div><strong>Venue:</strong> R&amp;D Innovation Hub, Block B</div>
+                                <div><strong>Hosts:</strong> Dept. of CSM, CSD &amp; Cyber Security</div>
+                            </div>
+                            <a href="#register" class="btn-card">Register Now</a>
+                        </div>
+                    </article>
+
+                    <!-- Event Card 3: Cultural -->
+                    <article class="event-card cultural">
+                        <div class="event-banner banner-cultural">
+                            <span class="event-category-pill">Cultural</span>
+                            <span class="event-date-badge">Dec 23, 2026</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>Samskruthi Cultural Extravaganza</h3>
+                            <p>A grand evening celebrating classical &amp; contemporary dance, battle of bands, theatre, and fine arts exhibitions.</p>
+                            <div class="event-meta">
+                                <div><strong>Venue:</strong> University Open Air Theatre</div>
+                                <div><strong>Coordinator:</strong> Dr. P. Lakshmi Devi (Cultural Dean)</div>
+                            </div>
+                            <a href="#register" class="btn-card">Register Now</a>
+                        </div>
+                    </article>
+
+                    <!-- Event Card 4: Sports -->
+                    <article class="event-card sports">
+                        <div class="event-banner banner-sports">
+                            <span class="event-category-pill">Sports</span>
+                            <span class="event-date-badge">Dec 26–28, 2026</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>Chancellor's Trophy Inter-Dept Meet</h3>
+                            <p>Competitive tournaments across Cricket, Basketball, Volleyball, Badminton, and Athletics for men's and women's teams.</p>
+                            <div class="event-meta">
+                                <div><strong>Venue:</strong> NRIIT Sports Stadium &amp; Indoor Arena</div>
+                                <div><strong>Coordinator:</strong> Mr. R. Vijay Kumar (Physical Director)</div>
+                            </div>
+                            <a href="#register" class="btn-card">Register Now</a>
+                        </div>
+                    </article>
+
+                    <!-- Event Card 5: Workshop -->
+                    <article class="event-card workshop">
+                        <div class="event-banner banner-workshop">
+                            <span class="event-category-pill">Workshop &bull; CSM &amp; CSD</span>
+                            <span class="event-date-badge">Dec 29, 2026</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>Generative AI &amp; Data Science Deployment Lab</h3>
+                            <p>Hands-on intensive bootcamp covering LLM fine-tuning, data pipelines, prompt engineering, and scalable cloud architecture.</p>
+                            <div class="event-meta">
+                                <div><strong>Venue:</strong> Advanced AI &amp; Data Science Lab-3</div>
+                                <div><strong>Coordinator:</strong> Dr. S. Venkatesh (CSM &amp; CSD Wing)</div>
+                            </div>
+                            <a href="#register" class="btn-card">Register Now</a>
+                        </div>
+                    </article>
+
+                    <!-- Event Card 6: Workshop -->
+                    <article class="event-card workshop">
+                        <div class="event-banner banner-workshop">
+                            <span class="event-category-pill">Workshop</span>
+                            <span class="event-date-badge">Dec 30, 2026</span>
+                        </div>
+                        <div class="event-body">
+                            <h3>Autonomous Robotics &amp; IoT Bootcamp</h3>
+                            <p>Design, wire, and program sensor-driven autonomous rovers using microcontrollers and edge analytics.</p>
+                            <div class="event-meta">
+                                <div><strong>Venue:</strong> Mechatronics Lab, MECH Block</div>
+                                <div><strong>Coordinator:</strong> Prof. T. Harish Babu (MECH)</div>
+                            </div>
+                            <a href="#register" class="btn-card">Register Now</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Event Schedule / Timeline Section -->
+    <section id="schedule" class="section-padding schedule-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Master Itinerary</span>
+                <h2>Event Schedule &amp; Venue Timeline</h2>
+                <p>Plan your participation seamlessly with our official session timings and venue allocations.</p>
+            </div>
+
+            <div class="schedule-table-wrap">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Date &amp; Time</th>
+                            <th>Event Title</th>
+                            <th>Category</th>
+                            <th>Campus Venue</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="time-pill">Dec 20 &bull; 09:30 AM</span></td>
+                            <td><strong>Inaugural Ceremony &amp; TechVista Keynote</strong></td>
+                            <td>Technical</td>
+                            <td>Sir C.V. Raman Main Auditorium</td>
+                            <td><span class="status-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="time-pill">Dec 21 &bull; 10:00 AM</span></td>
+                            <td><strong>CodeSprint 36-Hour Hackathon Kickoff</strong></td>
+                            <td>Hackathon</td>
+                            <td>R&amp;D Innovation Center, Block B</td>
+                            <td><span class="status-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="time-pill">Dec 23 &bull; 04:00 PM</span></td>
+                            <td><strong>Samskruthi Cultural Night &amp; Pro-Show</strong></td>
+                            <td>Cultural</td>
+                            <td>University Open Air Amphitheatre</td>
+                            <td><span class="status-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="time-pill">Dec 26 &bull; 08:00 AM</span></td>
+                            <td><strong>Chancellor's Trophy March Past &amp; Finals</strong></td>
+                            <td>Sports</td>
+                            <td>University Sports Stadium</td>
+                            <td><span class="status-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="time-pill">Dec 29 &bull; 10:00 AM</span></td>
+                            <td><strong>Generative AI &amp; Cloud Hands-On Workshop</strong></td>
+                            <td>Workshop</td>
+                            <td>Advanced Computing Lab-3</td>
+                            <td><span class="status-badge">Limited Seats</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Student Clubs & Event Registration Form -->
+    <section id="clubs" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Student Chapters</span>
+                <h2>Organizing Clubs &amp; Societies</h2>
+                <p>Student-led bodies driving innovation, leadership, and cultural vibrancy across Dr. RVR NRIIT.</p>
+            </div>
+
+            <div class="clubs-grid">
+                <div class="club-card">
+                    <div class="club-icon">ACM</div>
+                    <h3>Coding &amp; AI Society</h3>
+                    <p>Organizes weekly competitive programming contests, hackathons, and open-source sprints.</p>
+                </div>
+                <div class="club-card">
+                    <div class="club-icon">IEEE</div>
+                    <h3>IEEE Student Branch</h3>
+                    <p>Hosts technical symposiums, robotics workshops, and guest lectures by industry leaders.</p>
+                </div>
+                <div class="club-card">
+                    <div class="club-icon">ART</div>
+                    <h3>Fine Arts &amp; Cultural Guild</h3>
+                    <p>Curates music, dance, drama, photography, and literary festivals throughout the academic year.</p>
+                </div>
+                <div class="club-card">
+                    <div class="club-icon">NSS</div>
+                    <h3>Sports &amp; NSS Wing</h3>
+                    <p>Manages university athletic tournaments, fitness drives, and community outreach initiatives.</p>
+                </div>
+            </div>
+
+            <!-- Registration Box -->
+            <div id="register" class="registration-box">
+                <div class="reg-info">
+                    <div>
+                        <span class="section-badge" style="margin-bottom: 1rem;">Student Portal</span>
+                        <h3>Official Event Registration</h3>
+                        <p>Complete the form to generate your digital participant pass for Dr. RVR NRIIT Deemed to be University events.</p>
+                        <ul class="reg-checklist">
+                            <li><span class="check-mark">&#10003;</span> Valid University ID / Roll Number required for entry</li>
+                            <li><span class="check-mark">&#10003;</span> E-Certificates awarded to all verified participants</li>
+                            <li><span class="check-mark">&#10003;</span> On-duty (OD) attendance approval for registered students</li>
+                            <li><span class="check-mark">&#10003;</span> Instant confirmation via university email</li>
+                        </ul>
+                    </div>
+                    <div style="font-size: 0.85rem; color: var(--gold-400); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1rem;">
+                        Need help? Visit Student Affairs Desk, Admin Block Room 104
+                    </div>
+                </div>
+
+                <!-- Registration Form (Submits to Pure CSS Confirmation Modal #reg-success) -->
+                <form class="reg-form" action="#reg-success">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="full-name">Full Name *</label>
+                            <input type="text" id="full-name" name="full-name" placeholder="e.g., Sai Charan Reddy" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roll-number">Roll Number / Student ID *</label>
+                            <input type="text" id="roll-number" name="roll-number" placeholder="e.g., 24RVR1A0512" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Department *</label>
+                            <select id="department" name="department" required>
+                                <option value="" disabled selected>Select Department</option>
+                                <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                                <option value="CSM">Computer Science &amp; Engineering - AI &amp; ML (CSM)</option>
+                                <option value="CYBER">Cyber Security</option>
+                                <option value="CSD">Computer Science &amp; Engineering - Data Science (CSD)</option>
+                                <option value="ECE">Electronics &amp; Communication Engg. (ECE)</option>
+                                <option value="EEE">Electrical &amp; Electronics Engg. (EEE)</option>
+                                <option value="MECH">Mechanical Engineering (MECH)</option>
+                                <option value="CIVIL">Civil Engineering (CIVIL)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="year">Year of Study *</label>
+                            <select id="year" name="year" required>
+                                <option value="" disabled selected>Select Year</option>
+                                <option value="1">I Year B.Tech</option>
+                                <option value="2">II Year B.Tech</option>
+                                <option value="3">III Year B.Tech</option>
+                                <option value="4">IV Year B.Tech</option>
+                                <option value="PG">M.Tech / MBA / MCA</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="event-select">Select Event *</label>
+                            <select id="event-select" name="event-select" required>
+                                <option value="" disabled selected>Choose an Event to Participate</option>
+                                <option value="techvista">NRIIT TechVista Symposium (Dec 20)</option>
+                                <option value="codesprint">CodeSprint 36-Hour Hackathon (Dec 21–22)</option>
+                                <option value="samskruthi">Samskruthi Cultural Extravaganza (Dec 23)</option>
+                                <option value="sports">Chancellor's Trophy Inter-Dept Sports Meet (Dec 26–28)</option>
+                                <option value="genai">Generative AI &amp; Cloud Deployment Workshop (Dec 29)</option>
+                                <option value="robotics">Autonomous Robotics &amp; IoT Bootcamp (Dec 30)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">University / Personal Email *</label>
+                            <input type="email" id="email" name="email" placeholder="student@rvrnriit.ac.in" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Confirm Event Registration</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pure CSS Confirmation Modal -->
+    <div id="reg-success" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-icon">&#10003;</div>
+            <h3 id="modal-title">Registration Confirmed!</h3>
+            <p>
+                Thank you for registering with <strong>Dr. RVR NRIIT Deemed to be University</strong> Event Portal. Your participant pass and event schedule have been dispatched to your email.
+            </p>
+            <a href="#register" class="btn btn-primary" style="width: 100%;">Done</a>
+        </div>
+    </div>
+
+    <!-- 6. Event Management Committee Section -->
+    <section id="committee" class="section-padding" style="background-color: var(--white); border-top: 1px solid var(--slate-200);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Leadership &amp; Governance</span>
+                <h2>Event Management Committee</h2>
+                <p>Faculty conveners and student affairs leaders overseeing campus festivals and academic symposiums.</p>
+            </div>
+
+            <div class="committee-grid">
+                <div class="coordinator-card">
+                    <div class="avatar-circle">DR</div>
+                    <h4>Dr. R. Venkata Rao</h4>
+                    <span class="coordinator-role">Chief Patron &amp; Vice-Chancellor</span>
+                    <p>Dr. RVR NRIIT Deemed to be University</p>
+                </div>
+
+                <div class="coordinator-card">
+                    <div class="avatar-circle">KS</div>
+                    <h4>Dr. K. Srinivas Rao</h4>
+                    <span class="coordinator-role">Dean, Student Affairs &amp; Convener</span>
+                    <p>Professor, Dept. of CSE &bull; +91 98480 11223</p>
+                </div>
+
+                <div class="coordinator-card">
+                    <div class="avatar-circle">PL</div>
+                    <h4>Dr. P. Lakshmi Devi</h4>
+                    <span class="coordinator-role">Cultural &amp; Literary Chair</span>
+                    <p>Professor, Dept. of Sciences &amp; Humanities</p>
+                </div>
+
+                <div class="coordinator-card">
+                    <div class="avatar-circle">RV</div>
+                    <h4>Mr. R. Vijay Kumar</h4>
+                    <span class="coordinator-role">Sports &amp; Logistics Coordinator</span>
+                    <p>Director of Physical Education</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- University Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Dr. RVR NRIIT Deemed to be University</h3>
+                    <p>
+                        Committed to academic excellence, cutting-edge research, and holistic student development through vibrant campus life and innovation.
+                    </p>
+                    <p style="color: var(--gold-400); font-weight: 600;">
+                        Approved by UGC &bull; Accredited with NAAC 'A+' Grade
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#events">Upcoming Events</a></li>
+                        <li><a href="#schedule">Master Schedule</a></li>
+                        <li><a href="#clubs">Student Clubs</a></li>
+                        <li><a href="#register">Register Now</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Event Tracks</h4>
+                    <ul>
+                        <li><a href="#events">Technical Symposiums</a></li>
+                        <li><a href="#events">36-Hour Hackathons</a></li>
+                        <li><a href="#events">Cultural Festivals</a></li>
+                        <li><a href="#events">Inter-University Sports</a></li>
+                        <li><a href="#events">Hands-On Workshops</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Campus Contact</h4>
+                    <ul>
+                        <li>Dr. RVR NRIIT Campus, Main Academic Block</li>
+                        <li>Vijayawada – Guntur Highway, Andhra Pradesh</li>
+                        <li>Email: <strong>events@rvrnriit.ac.in</strong></li>
+                        <li>Helpdesk: <strong>+91 (0866) 245-8900</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Dr. RVR NRIIT Deemed to be University. All Rights Reserved.</span>
+                <span>Designed by Directorate of Student Affairs &amp; Campus Events</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
